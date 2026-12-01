@@ -122,11 +122,8 @@ namespace EFCore_start.Migrations
 
             modelBuilder.Entity("EFCore_start.Models.StudentBook", b =>
                 {
-                    b.Property<int>("id")
-                        .ValueGeneratedOnAdd()
+                    b.Property<int>("StudentId")
                         .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("id"));
 
                     b.Property<int>("BookId")
                         .HasColumnType("int");
@@ -134,14 +131,12 @@ namespace EFCore_start.Migrations
                     b.Property<DateTime>("Enroll")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("StudentId")
+                    b.Property<int>("id")
                         .HasColumnType("int");
 
-                    b.HasKey("id");
+                    b.HasKey("StudentId", "BookId");
 
                     b.HasIndex("BookId");
-
-                    b.HasIndex("StudentId");
 
                     b.ToTable("StudentBooks");
                 });
@@ -151,7 +146,7 @@ namespace EFCore_start.Migrations
                     b.HasOne("EFCore_start.Models.Student", "student")
                         .WithOne("grades")
                         .HasForeignKey("EFCore_start.Models.Grade", "StudentId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("student");
