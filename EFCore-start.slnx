@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../CRUD/CRUD.csproj" Id="5cbd64bd-f2b5-4c73-b727-a372bf349d03" />
+  <Project Path="EFCore-start.csproj" />
+</Solution>
