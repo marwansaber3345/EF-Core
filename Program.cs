@@ -10,9 +10,7 @@ namespace EFCore_start
         static void Main(string[] args)
         {
             Console.WriteLine("Hello, World!");
-
-            
-
+           
         }
     }
 }

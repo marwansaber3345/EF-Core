@@ -16,8 +16,10 @@ namespace EFCore_start
         public DbSet<Department> Departments { get; set; }
         public DbSet<Grade> grades { get; set; }
 
-        DbSet<Book> Books { get; set; }
-        DbSet<StudentBook> StudentBooks { get; set; }
+        public DbSet<Book> Books { get; set; }
+        public DbSet<StudentBook> StudentBooks { get; set; }
+        public DbSet<clsAttendances> Attendances { get; set; }
+        public DbSet<ClsInvoice> Invoices { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
              modelBuilder.Entity<StudentBook>()
@@ -28,6 +30,25 @@ namespace EFCore_start
                 .WithOne(g => g.student)
                 .HasForeignKey<Grade>(g => g.StudentId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            // Configure the relationship between Student and clsAttendances
+            modelBuilder.Entity<ClsInvoice>()
+                .Property(e => e.qty)
+                .HasDefaultValue(1);
+
+            modelBuilder.Entity<ClsInvoice>()
+                .Property(e => e.UnitPrice)
+                .HasDefaultValue(0.0m);
+
+            modelBuilder.Entity<ClsInvoice>()
+                .Property(x => x.InvoiceDate)
+                .HasDefaultValueSql("GETDATE()");
+
+            modelBuilder.Entity<ClsInvoice>()
+                .Property(e => e.TotalAmount)
+                .HasComputedColumnSql("[qty] * [UnitPrice]");
+
+
 
 
             // Changeing the default delete behavior for all relationships to Restrict

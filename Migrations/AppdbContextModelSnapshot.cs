@@ -43,6 +43,44 @@ namespace EFCore_start.Migrations
                     b.ToTable("Books");
                 });
 
+            modelBuilder.Entity("EFCore_start.Models.ClsInvoice", b =>
+                {
+                    b.Property<int>("InvoiceId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("InvoiceId"));
+
+                    b.Property<string>("CustomerName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime>("InvoiceDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
+
+                    b.Property<decimal>("TotalAmount")
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("decimal(18,2)")
+                        .HasComputedColumnSql("[qty] * [UnitPrice]");
+
+                    b.Property<decimal>("UnitPrice")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("decimal(18,2)")
+                        .HasDefaultValue(0.0m);
+
+                    b.Property<int>("qty")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
+
+                    b.HasKey("InvoiceId");
+
+                    b.ToTable("Invoices");
+                });
+
             modelBuilder.Entity("EFCore_start.Models.Department", b =>
                 {
                     b.Property<int>("id")
@@ -141,6 +179,31 @@ namespace EFCore_start.Migrations
                     b.ToTable("StudentBooks");
                 });
 
+            modelBuilder.Entity("EFCore_start.Models.clsAttendances", b =>
+                {
+                    b.Property<int>("AttendanceId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AttendanceId"));
+
+                    b.Property<DateTime>("DateTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("AttendanceId");
+
+                    b.HasIndex("StudentId");
+
+                    b.ToTable("Attendances");
+                });
+
             modelBuilder.Entity("EFCore_start.Models.Grade", b =>
                 {
                     b.HasOne("EFCore_start.Models.Student", "student")
@@ -157,7 +220,7 @@ namespace EFCore_start.Migrations
                     b.HasOne("EFCore_start.Models.Department", "department")
                         .WithMany()
                         .HasForeignKey("DepartmentID")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("department");
@@ -168,18 +231,29 @@ namespace EFCore_start.Migrations
                     b.HasOne("EFCore_start.Models.Book", "book")
                         .WithMany("StudentBooks")
                         .HasForeignKey("BookId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("EFCore_start.Models.Student", "student")
                         .WithMany()
                         .HasForeignKey("StudentId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("book");
 
                     b.Navigation("student");
+                });
+
+            modelBuilder.Entity("EFCore_start.Models.clsAttendances", b =>
+                {
+                    b.HasOne("EFCore_start.Models.Student", "Student")
+                        .WithMany("ClsAttendances")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Student");
                 });
 
             modelBuilder.Entity("EFCore_start.Models.Book", b =>
@@ -189,6 +263,8 @@ namespace EFCore_start.Migrations
 
             modelBuilder.Entity("EFCore_start.Models.Student", b =>
                 {
+                    b.Navigation("ClsAttendances");
+
                     b.Navigation("grades")
                         .IsRequired();
                 });

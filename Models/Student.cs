@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore.Metadata.Internal;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -23,6 +24,8 @@ namespace EFCore_start.Models
         public int DepartmentID { get; set; }
         public Department department { get; set; }
         ICollection<StudentBook> StudentBooks { get; set; }
+
+        public ICollection<clsAttendances> ClsAttendances { get; set; }
 
     }
 
