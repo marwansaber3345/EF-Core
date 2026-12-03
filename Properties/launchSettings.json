@@ -2,9 +2,6 @@
   "profiles": {
     "EFCore-start": {
       "commandName": "Project"
-    },
-    "Container (Dockerfile)": {
-      "commandName": "Docker"
     }
   }
 }
