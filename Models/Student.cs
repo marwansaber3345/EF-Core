@@ -23,7 +23,7 @@ namespace EFCore_start.Models
         [ForeignKey("Departmant")] 
         public int DepartmentID { get; set; }
         public Department department { get; set; }
-        ICollection<StudentBook> StudentBooks { get; set; }
+         public ICollection<StudentBook> StudentBooks { get; set; }
 
         public ICollection<clsAttendances> ClsAttendances { get; set; }
 

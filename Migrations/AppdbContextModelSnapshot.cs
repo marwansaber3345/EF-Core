@@ -40,7 +40,7 @@ namespace EFCore_start.Migrations
 
                     b.HasKey("id");
 
-                    b.ToTable("Books");
+                    b.ToTable("Books", (string)null);
                 });
 
             modelBuilder.Entity("EFCore_start.Models.ClsInvoice", b =>
@@ -78,7 +78,7 @@ namespace EFCore_start.Migrations
 
                     b.HasKey("InvoiceId");
 
-                    b.ToTable("Invoices");
+                    b.ToTable("Invoices", (string)null);
                 });
 
             modelBuilder.Entity("EFCore_start.Models.Department", b =>
@@ -95,7 +95,7 @@ namespace EFCore_start.Migrations
 
                     b.HasKey("id");
 
-                    b.ToTable("Departments");
+                    b.ToTable("Departments", (string)null);
                 });
 
             modelBuilder.Entity("EFCore_start.Models.Grade", b =>
@@ -123,7 +123,7 @@ namespace EFCore_start.Migrations
                     b.HasIndex("StudentId")
                         .IsUnique();
 
-                    b.ToTable("grades");
+                    b.ToTable("grades", (string)null);
                 });
 
             modelBuilder.Entity("EFCore_start.Models.Student", b =>
@@ -155,7 +155,7 @@ namespace EFCore_start.Migrations
 
                     b.HasIndex("DepartmentID");
 
-                    b.ToTable("Students");
+                    b.ToTable("Students", (string)null);
                 });
 
             modelBuilder.Entity("EFCore_start.Models.StudentBook", b =>
@@ -176,7 +176,7 @@ namespace EFCore_start.Migrations
 
                     b.HasIndex("BookId");
 
-                    b.ToTable("StudentBooks");
+                    b.ToTable("StudentBooks", (string)null);
                 });
 
             modelBuilder.Entity("EFCore_start.Models.clsAttendances", b =>
@@ -201,7 +201,7 @@ namespace EFCore_start.Migrations
 
                     b.HasIndex("StudentId");
 
-                    b.ToTable("Attendances");
+                    b.ToTable("Attendances", (string)null);
                 });
 
             modelBuilder.Entity("EFCore_start.Models.Grade", b =>

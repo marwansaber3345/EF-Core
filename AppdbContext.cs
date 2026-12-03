@@ -22,8 +22,8 @@ namespace EFCore_start
         public DbSet<ClsInvoice> Invoices { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-             modelBuilder.Entity<StudentBook>()
-                .HasKey(sb => new { sb.StudentId, sb.BookId });
+            modelBuilder.Entity<StudentBook>()
+               .HasKey(sb => new { sb.StudentId, sb.BookId });
 
             modelBuilder.Entity<Student>()
                 .HasOne(s => s.grades)
